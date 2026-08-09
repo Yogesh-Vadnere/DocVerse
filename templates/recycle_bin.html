@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Recycle Bin — DocVerse{% endblock %}{% block content %}
+<section class="page-head"><div><p class="eyebrow">RECOVERY CENTER</p><h1>Recycle Bin</h1><p class="muted">Deleted documents stay here until you restore them or permanently remove them.</p></div>
+{% if docs %}<form method="post" action="{{url_for('empty_recycle_bin')}}" onsubmit="return confirm('Permanently delete everything in Recycle Bin? This cannot be undone.')"><button class="danger">Empty Recycle Bin</button></form>{% endif %}</section>
+<div class="recycle-banner"><div class="recycle-symbol">♻</div><div><b>Nothing is lost by accident.</b><span>DocVerse keeps deleted documents recoverable until you choose permanent deletion.</span></div><strong>{{docs|length}} item{{'' if docs|length==1 else 's'}}</strong></div>
+<div class="recycle-grid">
+{% for d in docs %}<article class="recycle-card">
+<div class="recycle-thumb">{% if d.original_name.rsplit('.',1)[-1].lower() in ['png','jpg','jpeg'] %}<img src="{{url_for('recycle_preview',doc_id=d.id)}}" alt="">{% else %}<span>{{d.original_name.rsplit('.',1)[-1].upper()[:4]}}</span>{% endif %}</div>
+<div class="recycle-info"><h3>{{d.original_name}}</h3><p>{{d.category}} · {{(d.size/1024)|round(1)}} KB</p><small>Uploaded: {{d.created_at[:19].replace('T',' ')}}<br>Deleted: {{d.deleted_at[:19].replace('T',' ')}}</small></div>
+<div class="recycle-actions"><form method="post" action="{{url_for('restore',doc_id=d.id)}}"><button class="secondary">↶ Restore</button></form><form method="post" action="{{url_for('permanent_delete',doc_id=d.id)}}" onsubmit="return confirm('Permanently delete this document? This cannot be undone.')"><button class="danger small-danger">Delete forever</button></form></div>
+</article>{% else %}<div class="panel recycle-empty"><div class="empty-bin">♻</div><h2>Your Recycle Bin is empty</h2><p>Deleted documents will appear here and can be restored.</p><a class="secondary" href="{{url_for('documents')}}">Back to Documents</a></div>{% endfor %}
+</div>{% endblock %}

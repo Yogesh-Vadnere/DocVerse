@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Smart Insights — DocVerse AI{% endblock %}{% block content %}
+<section class="page-head"><div><p class="eyebrow">AI INSIGHTS</p><h1>Smart document insights</h1><p class="muted">Useful checks generated from your document collection.</p></div></section>
+<div class="insight-grid"><div class="insight-card"><div class="insight-icon">⚠</div><h3>Missing documents</h3><p>DocVerse compares your collection against common document sets.</p>{% if missing %}{% for cat,item in missing %}<div class="missing"><span>✕</span>{{cat}} — {{item}}</div>{% endfor %}{% else %}<div class="good">✓ No obvious gaps detected from the current checklist.</div>{% endif %}</div>
+<div class="insight-card"><div class="insight-icon">🔐</div><h3>Privacy scan</h3><p>Documents containing possible sensitive information are flagged in the library.</p><div class="good">✓ Sensitive detection is enabled for new uploads.</div></div>
+<div class="insight-card"><div class="insight-icon">✦</div><h3>AI workflow</h3><p>Every upload is analyzed for category, importance, duplicates, expiry and sensitive information.</p><div class="workflow">Upload → Extract → Classify → Analyze → Organize</div></div></div>
+{% endblock %}

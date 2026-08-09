@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}AI Assistant — DocVerse AI{% endblock %}{% block content %}
+<section class="page-head"><div><p class="eyebrow">DOCVERSE AI</p><h1>Ask your documents.</h1><p class="muted">Search your private document library using natural language.</p></div></section>
+<div class="chat-shell"><div id="chatMessages" class="chat-messages"><div class="bubble ai"><b>DocVerse AI</b><br>Hi! Ask me about your documents. Try “show my education documents”, “which documents expire?”, or “find duplicates”.</div></div>
+<div class="suggestions"><button onclick="ask('Show my education documents')">Education documents</button><button onclick="ask('Which documents expire?')">Expiry check</button><button onclick="ask('Find duplicates')">Find duplicates</button><button onclick="ask('How many documents do I have?')">Document count</button></div>
+<form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Ask anything about your documents..." autocomplete="off"><button class="primary">Send ↑</button></form></div>
+{% endblock %}
